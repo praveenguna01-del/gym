@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fitness — Start Training Today</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0b0b0d; --bg-soft: #141416; --card: #1a1a1d;
+    --red: #e0203a; --red-dark: #8c0f22; --white: #ffffff;
+    --muted: #9c9ca3; --line: rgba(255,255,255,0.08);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg); color:var(--white); font-family:'Poppins',sans-serif; overflow-x:hidden;}
+  h1,h2,h3{font-family:'Playfair Display',serif; letter-spacing:-0.5px;}
+  a{text-decoration:none;color:inherit;} ul{list-style:none;}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;}
+
+  /* ===== NAV ===== */
+  header{position:sticky; top:0; z-index:100; background:rgba(11,11,13,0.85); backdrop-filter:blur(10px); border-bottom:1px solid var(--line);}
+  nav{display:flex; align-items:center; justify-content:space-between; padding:22px 40px; max-width:1240px; margin:0 auto;}
+  .logo{display:flex; align-items:center; gap:10px; font-size:22px; font-weight:700; font-family:'Playfair Display',serif;}
+  .logo svg{width:26px;height:26px;}
+  .nav-links{display:flex; gap:6px; background:var(--bg-soft); padding:8px 10px; border-radius:40px; border:1px solid var(--line);}
+  .nav-links li a{padding:10px 18px; font-size:14px; font-weight:500; color:var(--muted); border-radius:30px; transition: 0.3s;}
+  .nav-links li a:hover{color:var(--white); background:rgba(255,255,255,0.05);}
+  
+  .btn{display:inline-flex; align-items:center; gap:8px; padding:14px 26px; border-radius:40px; font-weight:600; font-size:15px; transition:transform .25s ease;}
+  .btn-primary{background:linear-gradient(135deg, var(--red), var(--red-dark)); color:var(--white); box-shadow:0 8px 24px rgba(224,32,58,0.25);}
+  .btn-primary:hover{transform:translateY(-2px);}
+  .btn-outline{border:1px solid var(--red); color:var(--red); background:transparent;}
+  .btn-outline:hover{background:var(--red); color:var(--white);}
+
+  /* ===== HERO ===== */
+  .hero{padding:110px 40px 60px; max-width:1240px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:40px;}
+  .hero h1{font-size:clamp(46px, 6vw, 82px); margin-bottom:26px;}
+  .hero p{color:var(--muted); font-size:16px; margin-bottom:38px; line-height:1.8;}
+  .hero-photo{width:100%; border-radius:22px; box-shadow: 0 20px 40px rgba(0,0,0,0.5);}
+
+  /* ===== SECTIONS ===== */
+  .section-container{padding:80px 40px; max-width:1240px; margin:0 auto; text-align:center;}
+  .section-tag{color:var(--red); font-weight:600; font-size:13px; text-transform:uppercase; margin-bottom:16px; display:block;}
+  .section-container h2{font-size:clamp(32px, 4vw, 48px); margin-bottom:18px;}
+  .section-container > p{color:var(--muted); max-width:600px; margin:0 auto 50px; line-height:1.8;}
+
+  /* Cards Grid */
+  .grid-layout {display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px;}
+  
+  /* Equipments */
+  .equip-card{background:var(--card); border:1px solid var(--line); border-radius:22px; overflow:hidden; text-align:left; transition: 0.3s;}
+  .equip-card:hover {transform: translateY(-5px); border-color: rgba(224,32,58,0.4);}
+  .equip-card img{width:100%; height:220px; object-fit:cover;}
+  .equip-content{padding:24px;}
+  .equip-content h3{margin-bottom:10px; font-size:22px;}
+  .equip-content p{color:var(--muted); font-size:14.5px; line-height:1.7;}
+
+  /* Pricing Cards */
+  .pricing-card {background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 40px; text-align: center; transition: 0.3s; display: flex; flex-direction: column;}
+  .pricing-card.popular {border-color: var(--red); position: relative; background: linear-gradient(180deg, rgba(224,32,58,0.05) 0%, transparent 100%);}
+  .popular-badge {position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--red); font-size: 12px; font-weight: 600; padding: 4px 12px; border-radius: 20px;}
+  .pricing-card h3 {font-size: 24px; margin-bottom: 10px;}
+  .pricing-card .price {font-size: 42px; font-weight: 700; color: var(--red); margin-bottom: 24px; font-family: 'Playfair Display', serif;}
+  .pricing-card .price span {font-size: 16px; color: var(--muted); font-weight: 400; font-family: 'Poppins', sans-serif;}
+  .pricing-features {text-align: left; margin-bottom: 30px; flex-grow: 1;}
+  .pricing-features li {margin-bottom: 12px; color: var(--muted); font-size: 14.5px; display: flex; align-items: center; gap: 10px;}
+  .pricing-features li::before {content: "✓"; color: var(--red); font-weight: bold;}
+
+  /* Editable Schedule Table */
+  .schedule-table-wrap {background: var(--card); border: 1px solid var(--line); border-radius: 22px; overflow: hidden;}
+  table {width: 100%; border-collapse: collapse; text-align:left;}
+  table th, table td {padding: 18px 24px; border-bottom: 1px solid var(--line);}
+  table th {background: var(--bg-soft); color: var(--red); font-weight: 600;}
+  td[contenteditable="true"] {cursor: text; transition: background 0.2s; color: var(--white);}
+  td[contenteditable="true"]:hover {background: rgba(255,255,255,0.05);}
+  td[contenteditable="true"]:focus {background: rgba(224,32,58,0.1); outline: 1px solid var(--red);}
+  .hint-text {color: var(--muted); font-size: 14px; margin-bottom: 24px; background: var(--bg-soft); padding: 10px; border-radius: 8px; display: inline-block;}
+
+  /* Forms Grid */
+  .form-grid {display: grid; grid-template-columns: 1fr 1fr; gap: 30px; text-align:left;}
+  .form-card {background: var(--card); padding: 40px; border-radius: 22px; border: 1px solid var(--line);}
+  .form-group {margin-bottom: 20px;}
+  .form-group label {display: block; margin-bottom: 8px; color: var(--muted); font-size: 14px;}
+  .form-control {width: 100%; padding: 14px; background: var(--bg-soft); border: 1px solid var(--line); color: var(--white); border-radius: 12px; font-family: inherit;}
+  .form-control:focus {outline: none; border-color: var(--red);}
+  select.form-control {appearance: none; cursor: pointer;}
+
+  footer{text-align:center; padding:40px; border-top:1px solid var(--line); margin-top:80px; color:var(--muted);}
+
+  @media (max-width: 980px) {
+    .nav-links {display: none;}
+    .hero, .form-grid {grid-template-columns: 1fr;}
+    .schedule-table-wrap {overflow-x: auto;}
+  }
+</style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <div class="logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="var(--red)" stroke-width="2.5"><path d="M4 12h2M18 12h2M6 8v8M18 8v8M6 12h12"/></svg>
+        Fitness
+      </div>
+      <ul class="nav-links">
+        <li><a href="#equipments">Equipments</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#schedule">Schedule</a></li>
+        <li><a href="#auth">Log In / Sign Up</a></li>
+      </ul>
+      <a href="#auth" class="btn btn-primary">Account</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1>Build Your Best<br>Version</h1>
+      <p>Personalized coaching, real accountability, and training programs built specifically around your body and goals.</p>
+      <a href="#pricing" class="btn btn-primary">View Plans</a>
+    </div>
+    <div>
+      <img class="hero-photo" src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=800&auto=format&fit=crop" alt="Gym Workout">
+    </div>
+  </section>
+
+  <!-- Expanded Available Equipments Section -->
+  <section class="section-container" id="equipments">
+    <span class="section-tag">Premium Gear</span>
+    <h2>More Available Equipments</h2>
+    <p>Train with industry-leading tools. We provide an expanded range of top-tier equipment.</p>
+    
+    <div class="grid-layout">
+      <!-- Old Equipments -->
+      <div class="equip-card">
+        <img src="https://images.unsplash.com/photo-1584735935682-2f2b69dff9d2?q=80&w=600&auto=format&fit=crop" alt="Free Weights">
+        <div class="equip-content">
+          <h3>Free Weights Area</h3>
+          <p>Dumbbells, barbells, and kettlebells for intense strength and muscle building.</p>
+        </div>
+      </div>
+      <div class="equip-card">
+        <img src="https://images.unsplash.com/photo-1576678927484-cc907957088c?q=80&w=600&auto=format&fit=crop" alt="Cardio Machines">
+        <div class="equip-content">
+          <h3>Cardio Zone</h3>
+          <p>High-end treadmills and ellipticals with heart rate tracking displays.</p>
+        </div>
+      </div>
+      <div class="equip-card">
+        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=600&auto=format&fit=crop" alt="Functional Training">
+        <div class="equip-content">
+          <h3>Functional Gear</h3>
+          <p>Battle ropes, plyo boxes, and resistance bands to enhance your core agility.</p>
+        </div>
+      </div>
+      
+      <!-- WORKING SQUAT RACK IMAGE -->
+      <div class="equip-card">
+        <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=600&auto=format&fit=crop" alt="Power & Squat Racks">
+        <div class="equip-content">
+          <h3>Power & Squat Racks</h3>
+          <p>Heavy-duty power racks for safe and effective heavy lifting and squats.</p>
+        </div>
+      </div>
+      
+      <div class="equip-card">
+        <img src="https://images.unsplash.com/photo-1590487988256-9ed24133863e?q=80&w=600&auto=format&fit=crop" alt="Cable Machines">
+        <div class="equip-content">
+          <h3>Cable Machines</h3>
+          <p>Multi-functional cable crossovers for isolated muscle targeting and toning.</p>
+        </div>
+      </div>
+      <div class="equip-card">
+        <img src="https://images.unsplash.com/photo-1518310383802-640c2de311b2?q=80&w=600&auto=format&fit=crop" alt="Rowing Machines">
+        <div class="equip-content">
+          <h3>Concept2 Rowers</h3>
+          <p>Professional rowing ergometers for full-body cardiovascular endurance.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Details Section -->
+  <section class="section-container" id="pricing">
+    <span class="section-tag">Membership</span>
+    <h2>Price Details</h2>
+    <p>Choose the plan that fits your fitness journey. No hidden fees, cancel anytime.</p>
+    
+    <div class="grid-layout">
+      <!-- Plan 1 -->
+      <div class="pricing-card">
+        <h3>Basic</h3>
+        <div class="price">₹999<span> / month</span></div>
+        <ul class="pricing-features">
+          <li>Access to Free Weights</li>
+          <li>Cardio Zone Access</li>
+          <li>Locker Room & Showers</li>
+        </ul>
+        <a href="#billing" class="btn btn-outline">Choose Basic</a>
+      </div>
+      <!-- Plan 2 (Popular) -->
+      <div class="pricing-card popular">
+        <div class="popular-badge">Most Popular</div>
+        <h3>Pro</h3>
+        <div class="price">₹1,499<span> / month</span></div>
+        <ul class="pricing-features">
+          <li>All Basic Features</li>
+          <li>Group Classes Included</li>
+          <li>Custom Diet Plan</li>
+          <li>Functional Training Zone</li>
+        </ul>
+        <a href="#billing" class="btn btn-primary">Choose Pro</a>
+      </div>
+      <!-- Plan 3 -->
+      <div class="pricing-card">
+        <h3>Elite</h3>
+        <div class="price">₹2,499<span> / month</span></div>
+        <ul class="pricing-features">
+          <li>All Pro Features</li>
+          <li>1-on-1 Personal Trainer</li>
+          <li>Weekly Body Assessment</li>
+          <li>Free Massage & Spa</li>
+        </ul>
+        <a href="#billing" class="btn btn-outline">Choose Elite</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Manually Editable Schedule -->
+  <section class="section-container" id="schedule">
+    <span class="section-tag">Plan Your Week</span>
+    <h2>Start Schedule</h2>
+    <span class="hint-text">💡 Click directly on any text inside the table below to manually type and edit your schedule!</span>
+    
+    <div class="schedule-table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Day</th>
+            <th>Workout Program</th>
+            <th>Trainer Name</th>
+            <th>Time Slot</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td contenteditable="true">Monday</td>
+            <td contenteditable="true">Cardio & Core</td>
+            <td contenteditable="true">John Doe</td>
+            <td contenteditable="true">06:00 AM - 07:00 AM</td>
+          </tr>
+          <tr>
+            <td contenteditable="true">Tuesday</td>
+            <td contenteditable="true">Upper Body Strength</td>
+            <td contenteditable="true">Mike Tyson</td>
+            <td contenteditable="true">07:00 AM - 08:30 AM</td>
+          </tr>
+          <tr>
+            <td contenteditable="true">Wednesday</td>
+            <td contenteditable="true">Yoga & Mobility</td>
+            <td contenteditable="true">Sarah Smith</td>
+            <td contenteditable="true">05:00 PM - 06:00 PM</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Log In and Sign Up (Authentication) -->
+  <section class="section-container" id="auth">
+    <span class="section-tag">Member Portal</span>
+    <h2>Log In / Sign Up</h2>
+    <p>Already a member? Log in to your account. New here? Sign up and join the family.</p>
+    
+    <div class="form-grid">
+      <!-- EXISTING MEMBERS: LOG IN -->
+      <div class="form-card">
+        <h3 style="margin-bottom:10px; color: var(--red);">Log In</h3>
+        <p style="color: var(--muted); font-size: 13px; margin-bottom: 24px;">For existing members</p>
+        <form>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" class="form-control" placeholder="Enter your email" required>
+          </div>
+          <div class="form-group">
+            <label>Password</label>
+            <input type="password" class="form-control" placeholder="Enter your password" required>
+          </div>
+          <button type="button" class="btn btn-primary" style="width:100%; justify-content:center;">Log In to Account</button>
+        </form>
+      </div>
+
+      <!-- NEW MEMBERS: SIGN UP / ADD DETAILS -->
+      <div class="form-card">
+        <h3 style="margin-bottom:10px; color: var(--red);">Sign Up</h3>
+        <p style="color: var(--muted); font-size: 13px; margin-bottom: 24px;">Register for a new account</p>
+        <form>
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" class="form-control" placeholder="Enter your full name" required>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" class="form-control" placeholder="Create your login email" required>
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" class="form-control" placeholder="Your mobile number" required>
+          </div>
+          <button type="button" class="btn btn-outline" style="width:100%; justify-content:center;">Sign Up Now</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Billing & Payment Section -->
+  <section class="section-container" id="billing">
+    <span class="section-tag">Checkout</span>
+    <h2>Billing Details</h2>
+    <p>Complete your registration by processing your payment securely.</p>
+    
+    <div class="form-card" style="max-width: 800px; margin: 0 auto;">
+      <div class="form-grid" style="grid-template-columns: 1fr 1fr; margin-bottom: 20px;">
+        <div class="form-group">
+          <label>Select Plan</label>
+          <select class="form-control">
+            <option>Basic Plan - ₹999</option>
+            <option selected>Pro Plan - ₹1,499</option>
+            <option>Elite Plan - ₹2,499</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Payment Method</label>
+          <select class="form-control">
+            <option>UPI / GPay / PhonePe</option>
+            <option>Credit / Debit Card</option>
+            <option>Net Banking</option>
+          </select>
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label>Billing Address</label>
+        <input type="text" class="form-control" placeholder="Door No, Street Name, City, Pincode" required>
+      </div>
+
+      <div class="form-grid" style="grid-template-columns: 1fr 1fr;">
+        <div class="form-group">
+          <label>Card / UPI ID Details</label>
+          <input type="text" class="form-control" placeholder="Card Number or UPI ID" required>
+        </div>
+        <div class="form-group">
+          <label>Promo Code (Optional)</label>
+          <input type="text" class="form-control" placeholder="Enter code here">
+        </div>
+      </div>
+
+      <div style="border-top: 1px solid var(--line); margin-top: 20px; padding-top: 20px; text-align: center;">
+        <h3 style="margin-bottom: 20px;">Total Amount: <span style="color: var(--red);">₹1,499</span></h3>
+        <button type="button" class="btn btn-primary" style="width: 100%; max-width: 300px; justify-content: center; font-size: 16px;">Pay & Start Membership</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>© 2026 Fitness. Built for strength and progress.</footer>
+
+</body>
+</html>
